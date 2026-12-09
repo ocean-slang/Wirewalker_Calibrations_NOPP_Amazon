@@ -1,7 +1,5 @@
 # Wirewalker NOPP Amazon (Odara) — calibrations
 
-*[insert description here]*
-
 ```bash
 pixi run all
 ```
@@ -178,11 +176,7 @@ pixi run merge        # chl + SUNA, then the merge notebook
 1. `BASE` in each notebook's configuration cell is `'data/'`, relative to the notebook, so nothing needs editing after cloning.
 2. `pixi run lab` and run all cells, or `pixi run all`. Figures and summary tables print inline.
 3. Set `WRITE_OUTPUT = False` in a notebook to run it without writing netCDF files (the merge notebook then has no inputs).
-
-## Notes
-
-*[insert notes here]*
-
+4. 
 ## References
 
 - Zheng, B., et al. (2023), PNAS. Wirewalker SUNA processing; see the SI.
