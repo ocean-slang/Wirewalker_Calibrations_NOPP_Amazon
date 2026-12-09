@@ -1,7 +1,5 @@
 # Wirewalker NOPP Amazon (Odara) — calibrations
 
-*[insert description here]*
-
 ```bash
 pixi run all
 ```
