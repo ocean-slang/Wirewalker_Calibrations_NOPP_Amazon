@@ -1,0 +1,14 @@
+# macOS / Jupyter
+.DS_Store
+.ipynb_checkpoints/
+
+# outputs written by the notebooks into data/ (reproducible from the code)
+data/Odara_NOPPAmazon_RBR_Concerto_Level3.nc
+data/Odara_NOPPAmazon_SUNA_nitrate_Level3.nc
+data/Odara_NOPPAmazon_Concerto_SUNA_Merged_Level3.nc
+
+# executed notebook copies from `pixi run chl / suna / all`
+executed/
+
+# environment (pixi.lock is committed, .pixi/ is not)
+.pixi/

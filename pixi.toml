@@ -1,0 +1,29 @@
+[workspace]
+name = "wirewalker-nopp-amazon-calibrations"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64", "osx-64", "win-64"]
+
+[dependencies]
+python = "3.13.*"
+numpy = ">=1.24"
+pandas = ">=2.0"
+xarray = ">=2023.1"
+netcdf4 = "*"
+scipy = ">=1.10"
+matplotlib = ">=3.7"
+cmocean = "*"
+openpyxl = "*"
+jupyterlab = "*"
+nbconvert = "*"
+ipykernel = "*"
+git = "*"
+gh = "*"
+
+[tasks]
+# open the notebooks interactively
+lab = "jupyter lab"
+# run each notebook top to bottom; executed copies (with figures) go to executed/
+chl = "jupyter nbconvert --to notebook --execute ww_chl_calibration_RBR.ipynb --output-dir executed --ExecutePreprocessor.timeout=1800 --ExecutePreprocessor.kernel_name=python3"
+suna = "jupyter nbconvert --to notebook --execute ww_suna_nitrate_L3.ipynb --output-dir executed --ExecutePreprocessor.timeout=1800 --ExecutePreprocessor.kernel_name=python3"
+merge = { cmd = "jupyter nbconvert --to notebook --execute ww_merge_suna_concerto.ipynb --output-dir executed --ExecutePreprocessor.timeout=1800 --ExecutePreprocessor.kernel_name=python3", depends-on = ["chl", "suna"] }
+all = { depends-on = ["merge"] }
