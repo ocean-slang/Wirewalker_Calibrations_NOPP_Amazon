@@ -121,7 +121,7 @@ Puts the SUNA nitrate on the Concerto grid and extends it with a nitrate–densi
 | Step | What it does |
 |---|---|
 | 1 | Bins the final SUNA nitrate (median, plus standard deviation and sample count) onto the Concerto 30 min × 1 m grid, using time bin edges and L3 pressure bin edges (depth when pressure has NaNs) |
-| 2 | Fits nitrate = a·exp(b·σ₀) to every grid bin with both values |
+| 2 | Fits nitrate = N_ref·exp(b·(σ₀ − σ_ref)) to every grid bin with both values (σ_ref = 26 kg m⁻³) |
 | 3 | Synthetic nitrate from σ₀ over the full Concerto record, and a combined field: measured where available, synthetic elsewhere |
 | 4 | Compares measured and synthetic nitrate (1:1 scatter, R², RMSE, bias, difference section) |
 | 5 | Optional: writes `Odara_NOPPAmazon_Concerto_SUNA_Merged_Level3.nc` |
@@ -135,13 +135,13 @@ Puts the SUNA nitrate on the Concerto grid and extends it with a nitrate–densi
 The SUNA record ends on 2026-10-08 08:15 UTC; the Concerto record continues to 2026-10-12 12:15 UTC. To extend nitrate over the whole Concerto record, nitrate is estimated from potential density:
 
 1. **Data.** Every Concerto grid bin (1 m × 30 min) with both binned SUNA nitrate and σ₀ (n = 35,513).
-2. **Fit.** nitrate = a·exp(b·σ₀), by nonlinear least squares (`scipy.optimize.curve_fit`, started from a log-linear fit; same model as MATLAB `fit(x, y, 'exp1')`).
-   Current data: a = 5.12×10⁻¹⁴ µmol L⁻¹, b = 1.259 m³ kg⁻¹, R² = 0.988, RMSE = 1.12 µmol L⁻¹.
-3. **Synthetic field.** `nitrate_synthetic` = a·exp(b·σ₀) at every grid bin with σ₀, over the full Concerto record. Gaps in σ₀ stay as gaps.
+2. **Fit.** nitrate = N_ref·exp(b·(σ₀ − σ_ref)) with σ_ref = 26 kg m⁻³ (`SIG_REF`), by nonlinear least squares (`scipy.optimize.curve_fit`, started from a log-linear fit). This is the same curve as MATLAB `fit(x, y, 'exp1')` (a·exp(b·σ₀) with a = N_ref·exp(−b·σ_ref)); writing it around σ_ref makes N_ref the nitrate at σ₀ = 26 instead of an extrapolation to σ₀ = 0.
+   Current data: N_ref = 8.41 µmol L⁻¹ (95% CI 8.38–8.43), b = 1.259 m³ kg⁻¹ (95% CI 1.255–1.263; nitrate increases ×3.5 per 1 kg m⁻³), R² = 0.988, RMSE = 1.12 µmol L⁻¹.
+3. **Synthetic field.** `nitrate_synthetic` = N_ref·exp(b·(σ₀ − σ_ref)) at every grid bin with σ₀, over the full Concerto record. Gaps in σ₀ stay as gaps.
 4. **Combined field.** `nitrate_combined` is the measured nitrate where a bin has SUNA data and the synthetic nitrate elsewhere.
 5. **Check.** Where both exist, synthetic − measured has R² = 0.99, RMSE = 1.12 µmol L⁻¹ and bias = −0.06 µmol L⁻¹. The notebook maps the difference in depth and time.
 
-The synthetic field assumes the nitrate–σ₀ relationship from 5–8 Oct holds for the rest of the record; it does not include changes in nitrate on an isopycnal (e.g. uptake, remineralisation, or a different water mass). The fit coefficients and statistics are stored as attributes of `nitrate_synthetic` in the merged file.
+The synthetic field assumes the nitrate–σ₀ relationship from 5–8 Oct holds for the rest of the record; it does not include changes in nitrate on an isopycnal (e.g. uptake, remineralisation, or a different water mass). The fit coefficients (`fit_N_ref`, `fit_sigma0_ref`, `fit_b`) and statistics are stored as attributes of `nitrate_synthetic` in the merged file.
 
 ## `data/`
 
